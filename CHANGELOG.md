@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.3] — 2026-12-17
+
+### Fixed
+- **MySQL 8 `caching_sha2_password` Public Key Retrieval**: Added opt-in `MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL=true` support in `src/tools/database/mysql/repository/mysql.repository.ts` and enabled it in `test/integration/mysql.controller.integration.test.ts` to fix MySQL 8.0 non-TLS connection failures under `mysql2@3.27.0`.
+
+### Changed
+- **Version Bump**: Updated the Lumina MCP and website package versions, server metadata (`src/index.ts`), and website version badges to `1.6.3`.
+
 ## [1.6.2] — 2026-12-17
 
 ### Fixed
