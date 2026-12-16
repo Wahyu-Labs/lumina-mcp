@@ -27,6 +27,7 @@ describe('MySQL Controller Integration Tests', () => {
     process.env.MYSQL_PASSWORD = 'testroot';
     process.env.MYSQL_DATABASE = dbName;
     process.env.MYSQL_URL = ''; // Clear URI to force discrete variables
+    process.env.MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL = 'true';
 
     // 3. Seed some test data directly using the repository
     await executeMySQLQuery(`

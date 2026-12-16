@@ -48,6 +48,10 @@ export function getMySQLPool(databaseName?: string): mysql.Pool {
     };
   }
 
+  if (process.env.MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL === 'true') {
+    config.allowPublicKeyRetrieval = true;
+  }
+
   pools[dbName] = mysql.createPool(config);
 
   return pools[dbName];

@@ -18,6 +18,7 @@ describe('MySQL Repository', () => {
     delete process.env.MYSQL_URL;
     delete process.env.MYSQL_DATABASE;
     delete process.env.MYSQL_HOST;
+    delete process.env.MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL;
 
     const repo =
       await import('../../../../src/tools/database/mysql/repository/mysql.repository.js');
@@ -47,6 +48,17 @@ describe('MySQL Repository', () => {
       expect.objectContaining({
         uri: 'mysql://root:pass@localhost:3306/db_name',
         database: 'override_db',
+      }),
+    );
+  });
+
+  it('should enable allowPublicKeyRetrieval only when MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL is true', () => {
+    process.env.MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL = 'true';
+    getMySQLPool();
+
+    expect(mysql.createPool).toHaveBeenCalledWith(
+      expect.objectContaining({
+        allowPublicKeyRetrieval: true,
       }),
     );
   });
