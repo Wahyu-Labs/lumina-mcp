@@ -2,7 +2,9 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import pg from 'pg';
 
 vi.mock('pg', () => {
-  const mockPool = vi.fn().mockReturnValue({});
+  const mockPool = vi.fn(function () {
+    return {};
+  });
   return {
     default: {
       Pool: mockPool,

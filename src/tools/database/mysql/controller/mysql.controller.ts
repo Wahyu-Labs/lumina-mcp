@@ -189,7 +189,7 @@ export function registerMysqlController(server: McpServer) {
     },
     async ({ command }) => {
       const cmdLower = (command || '').toLowerCase();
-      let schemaContext = '';
+      let schemaContext: string;
 
       // 1. Fetch all tables
       let tables: string[] = [];

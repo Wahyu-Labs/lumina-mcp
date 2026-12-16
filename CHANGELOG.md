@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.1] — 2026-12-17
+
+### Security
+- **Root Dependency Vulnerabilities Resolved (42 → 0)**: Eliminated all 42 reported vulnerabilities (5 critical, 14 high, 23 moderate), including critical advisories in `vitest`/`tinypool`/`cross-spawn`/`proxy-addr` and high-severity advisories in `@modelcontextprotocol/sdk`, `zod`, `undici`, `vite`, `body-parser`, `hono`, `@grpc/grpc-js`, `brace-expansion`, `fast-uri`, `ip-address`, `js-yaml`, `nanoid`, `postcss`, and `source-map-js`.
+- **Website Dependency Vulnerabilities Resolved (24 → 0)**: Eliminated all 24 reported vulnerabilities (1 critical, 9 high, 14 moderate) in `website/`, including `cross-spawn`, `vite`, `react-router-dom`/`react-router`, `postcss`, `zod`, `browserslist`, `brace-expansion`, `nanoid`, `source-map-js`, and `postcss-selector-parser` (via `overrides` in `website/package.json`).
+
+### Changed
+- **Dependency Upgrades**: Updated `@modelcontextprotocol/sdk` (`1.32.2`), `zod` (`4.6.7`), `mysql2` (`3.27.0`), `pg` (`8.23.1`), `vitest` & `@vitest/coverage-v8` (`5.1.2`), `eslint` (`10.17.0`), `testcontainers` (`12.2.3`), `tsx` (`4.23.16`), `esbuild` (`0.28.2`), `prettier` (`3.10.3`), `@types/node` (`^24.12.3`), `@types/pg` (`^8.23.1`), and `website/` packages to their latest patched releases.
+- **ESLint Flat Config Migration**: Replaced `.eslintrc.json` with `eslint.config.mjs` using `@eslint/js`, `globals`, `typescript-eslint`, and `eslint-config-prettier` for ESLint 10 compatibility.
+- **Version Bump**: Updated the Lumina MCP and website versions, server metadata (`src/index.ts`), and website version badges to `1.6.1`.
+
 ## [1.6.0] — 2026-11-05
 
 ### Fixed

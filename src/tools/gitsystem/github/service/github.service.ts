@@ -44,7 +44,7 @@ export async function generateAndPushCommit(
     };
   } catch (error: unknown) {
     const errorMessage = error instanceof Error ? error.message : String(error);
-    throw new Error(`Failed to commit and push: ${errorMessage}`);
+    throw new Error(`Failed to commit and push: ${errorMessage}`, { cause: error });
   }
 }
 

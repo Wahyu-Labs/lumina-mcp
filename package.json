@@ -1,6 +1,6 @@
 {
   "name": "lumina-mcp",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Unified MCP toolkit for engineering workflows, database connections, and source control",
   "keywords": [
     "mcp",
@@ -46,34 +46,33 @@
     "build": "tsc --noEmit && tsx build.ts",
     "start": "node dist/index.js",
     "lint": "eslint \"src/**/*.ts\" \"test/**/*.ts\"",
-    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\" \".eslintrc.json\" \"tsconfig.json\" \"test/tsconfig.json\"",
+    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\" \"eslint.config.mjs\" \"tsconfig.json\" \"test/tsconfig.json\"",
     "test": "vitest run",
     "test:integration": "vitest run --reporter=verbose test/integration",
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "dotenv": "^16.4.5",
-    "mysql2": "^3.11.0",
-    "pg": "^8.12.0",
+    "mysql2": "^3.27.0",
+    "pg": "^8.23.1",
     "xlsx-js-style": "^1.2.0",
-    "zod": "^3.23.8"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@testcontainers/mysql": "^12.0.4",
-    "@testcontainers/postgresql": "^12.0.4",
-    "@types/node": "^20.14.2",
-    "@types/pg": "^8.11.6",
-    "@typescript-eslint/eslint-plugin": "^8.60.1",
-    "@typescript-eslint/parser": "^8.60.1",
-    "@vitest/coverage-v8": "^1.6.1",
-    "esbuild": "^0.28.1",
-    "eslint": "^8.57.0",
-    "eslint-config-prettier": "^9.1.0",
-    "prettier": "^3.3.1",
-    "testcontainers": "^12.0.4",
-    "tsx": "^4.15.1",
-    "typescript": "^5.4.5",
-    "vitest": "^1.6.0"
+    "@eslint/js": "^10.0.1",
+    "@testcontainers/mysql": "^12.2.3",
+    "@testcontainers/postgresql": "^12.2.3",
+    "@types/node": "^24.12.3",
+    "@types/pg": "^8.23.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.6.0",
+    "prettier": "^3.10.3",
+    "testcontainers": "^12.2.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0"
   }
 }

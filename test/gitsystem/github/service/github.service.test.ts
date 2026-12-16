@@ -27,7 +27,6 @@ vi.mock('util', () => ({
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     return async (...args: any[]) => {
       return new Promise<{ stdout: string; stderr: string }>((resolve, reject) => {
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
         fn(...args, (error: Error | null, stdout: string, stderr: string) => {
           if (error) reject(error);
           else resolve({ stdout, stderr });

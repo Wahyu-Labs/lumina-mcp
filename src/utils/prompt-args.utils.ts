@@ -24,7 +24,6 @@ import {
  * `registerPrompt`.
  */
 export function applyPromptArgsPatch(server: McpServer): void {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   type RegisteredPrompt = {
     enabled: boolean;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

@@ -52,7 +52,7 @@ export class OrchestrationService {
     tokenBudget: 'save-tokens' | 'full-detail' = 'save-tokens',
     previousPhaseSummary?: string,
   ): { instructions?: string; error?: string } {
-    let instructions = '';
+    let instructions: string;
 
     if (includeTest) {
       // Full workflow (6 phases)
