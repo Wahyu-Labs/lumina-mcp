@@ -154,6 +154,10 @@ function logRow(
   return { developerName, ticketNumber, title, date, hours, platform, assignedDevelopers, unassigned, hasWorklog };
 }
 
+function escapeMarkdownCell(value: string): string {
+  return value.replace(/\\/g, '\\\\').replace(/\|/g, '\\|');
+}
+
 async function fetchJira(options: ReportOptions): Promise<ProjectTicketReportRow[]> {
   const domain = options.jiraDomain || process.env.JIRA_DOMAIN;
   const email = options.jiraEmail || process.env.JIRA_EMAIL;
@@ -161,7 +165,7 @@ async function fetchJira(options: ReportOptions): Promise<ProjectTicketReportRow
   if (!domain || !email || !token) throw new Error('Set JIRA_DOMAIN, JIRA_EMAIL, and JIRA_API_TOKEN or pass credentials.');
   const cleanDomain = domain.replace(/^https?:\/\//, '').replace(/\.atlassian\.net\/?$/, '').replace(/\/$/, '');
   const auth = `Basic ${Buffer.from(`${email}:${token}`).toString('base64')}`;
-  const jql = `project = "${options.projectId.replace(/"/g, '\\"')}"`;
+  const jql = `project = "${options.projectId.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
   const baseUrl = `https://${cleanDomain}.atlassian.net/rest/api/3/search`;
   const issues: JiraIssue[] = [];
   let startAt = 0;
@@ -397,10 +401,10 @@ export async function createProjectTicketReport(options: ReportOptions) {
     `- Platform: ${options.platform}`, `- Project / board: ${options.projectId}`,
     `- Period: ${options.from || 'all'} to ${options.to || 'all'}`, `- Tickets included: ${new Set(rows.map((row) => row.ticketNumber)).size} (maximum 500)`,
     `- Total working time: ${formatDuration(totalHours)}`, '',
-    `| Project's Tasks | Date | ${developers.map((developer) => developer.replace(/\|/g, '\\|')).join(' | ')} |`,
+    `| Project's Tasks | Date | ${developers.map((developer) => escapeMarkdownCell(developer)).join(' | ')} |`,
     `| --- | --- | ${developers.map(() => '---:').join(' | ')} |`,
     `| **Total Working Time:** | | ${developers.map((developer) => formatDuration(totals.get(developer) || 0)).join(' | ')} |`,
-    ...ticketRows.map((ticket) => `| ${`${ticket.ticketNumber} ${ticket.title}`.replace(/\|/g, '\\|').trim()} | ${formatReportDate(ticket.date)} | ${developers.map((developer) => formatDuration(ticket.hoursByDeveloper.get(developer) || 0)).join(' | ')} |`),
+    ...ticketRows.map((ticket) => `| ${escapeMarkdownCell(`${ticket.ticketNumber} ${ticket.title}`).trim()} | ${formatReportDate(ticket.date)} | ${developers.map((developer) => formatDuration(ticket.hoursByDeveloper.get(developer) || 0)).join(' | ')} |`),
   ].join('\n');
   await fs.writeFile(markdownPath, markdown, 'utf8');
   return { rows, totalHours, excelPath, markdownPath, ticketCount: new Set(rows.map((row) => row.ticketNumber)).size };

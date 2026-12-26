@@ -6,7 +6,7 @@ import {
 } from '../types/testing.types.js';
 
 function escapeMarkdownCell(value: string): string {
-  return value.replace(/\|/g, '\\|').replace(/\r?\n/g, ' ').trim();
+  return value.replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ').trim();
 }
 
 function toPosixRelativePath(fromDir: string, targetPath: string): string {
