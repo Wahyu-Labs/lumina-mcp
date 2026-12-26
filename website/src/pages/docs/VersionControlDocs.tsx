@@ -10,6 +10,15 @@ export function VersionControlDocs() {
         <p className="text-xl text-muted-foreground mt-4">
           {t('docs.versionControl.subtitle')}
         </p>
+        <div className="mt-5 p-4 rounded-xl border border-purple-500/30 bg-purple-500/5">
+          <div className="flex items-center gap-2 mb-1">
+            <span className="text-[10px] uppercase tracking-wider font-extrabold px-2 py-0.5 rounded bg-purple-500/15 text-purple-500 border border-purple-500/30">v1.7.0</span>
+            <h4 className="font-bold text-sm text-foreground m-0">{t('docs.versionControl.release170Title')}</h4>
+          </div>
+          <p className="text-xs md:text-sm text-muted-foreground m-0">
+            {t('docs.versionControl.release170Desc')}
+          </p>
+        </div>
       </div>
 
       <h2>{t('docs.versionControl.setupTitle')}</h2>
@@ -132,6 +141,57 @@ export function VersionControlDocs() {
           </p>
         </div>
 
+        {/* GitHub Batch & Update Tools (v1.7.0) */}
+        <div className="p-5 border border-border rounded-xl bg-card">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <h3 className="font-mono text-base md:text-lg text-accent m-0">create_multiple_github_prs</h3>
+            <span className="text-[10px] uppercase tracking-wider font-extrabold px-2 py-0.5 rounded bg-muted border border-border self-start sm:self-auto">{t('docs.versionControl.tools.createMultipleGithubBadge')}</span>
+          </div>
+          <p className="text-xs md:text-sm text-muted-foreground m-0">
+            {t('docs.versionControl.tools.createMultipleGithubDesc')}
+          </p>
+        </div>
+
+        <div className="p-5 border border-border rounded-xl bg-card">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <h3 className="font-mono text-base md:text-lg text-accent m-0">update_github_pr</h3>
+            <span className="text-[10px] uppercase tracking-wider font-extrabold px-2 py-0.5 rounded bg-muted border border-border self-start sm:self-auto">{t('docs.versionControl.tools.updateGithubBadge')}</span>
+          </div>
+          <p className="text-xs md:text-sm text-muted-foreground m-0">
+            {t('docs.versionControl.tools.updateGithubDesc')}
+          </p>
+        </div>
+
+        <div className="p-5 border border-border rounded-xl bg-card">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <h3 className="font-mono text-base md:text-lg text-accent m-0">update_multiple_github_prs</h3>
+            <span className="text-[10px] uppercase tracking-wider font-extrabold px-2 py-0.5 rounded bg-muted border border-border self-start sm:self-auto">{t('docs.versionControl.tools.updateMultipleGithubBadge')}</span>
+          </div>
+          <p className="text-xs md:text-sm text-muted-foreground m-0">
+            {t('docs.versionControl.tools.updateMultipleGithubDesc')}
+          </p>
+        </div>
+
+        <div className="p-5 border border-border rounded-xl bg-card">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <h3 className="font-mono text-base md:text-lg text-accent m-0">review_multiple_github_prs</h3>
+            <span className="text-[10px] uppercase tracking-wider font-extrabold px-2 py-0.5 rounded bg-muted border border-border self-start sm:self-auto">{t('docs.versionControl.tools.reviewMultipleGithubBadge')}</span>
+          </div>
+          <p className="text-xs md:text-sm text-muted-foreground m-0">
+            {t('docs.versionControl.tools.reviewMultipleGithubDesc')}
+          </p>
+        </div>
+
+        <div className="p-5 border border-border rounded-xl bg-card">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <h3 className="font-mono text-base md:text-lg text-accent m-0">get_multiple_github_pr_diffs</h3>
+            <span className="text-[10px] uppercase tracking-wider font-extrabold px-2 py-0.5 rounded bg-muted border border-border self-start sm:self-auto">{t('docs.versionControl.tools.getMultipleGithubDiffsBadge')}</span>
+          </div>
+          <p className="text-xs md:text-sm text-muted-foreground m-0">
+            {t('docs.versionControl.tools.getMultipleGithubDiffsDesc')}
+          </p>
+        </div>
+
         {/* Tool 8 */}
         <div className="p-5 border border-border rounded-xl bg-card">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
@@ -173,6 +233,57 @@ export function VersionControlDocs() {
           </div>
           <p className="text-xs md:text-sm text-muted-foreground m-0">
             {t('docs.versionControl.tools.t11Desc', 'Downloads a clean, unified git diff representation of any open Gitea pull request for automated review.')}
+          </p>
+        </div>
+
+        {/* Gitea Batch & Update Tools (v1.7.0) */}
+        <div className="p-5 border border-border rounded-xl bg-card">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <h3 className="font-mono text-base md:text-lg text-accent m-0">create_multiple_gitea_prs</h3>
+            <span className="text-[10px] uppercase tracking-wider font-extrabold px-2 py-0.5 rounded bg-muted border border-border self-start sm:self-auto">{t('docs.versionControl.tools.createMultipleGiteaBadge')}</span>
+          </div>
+          <p className="text-xs md:text-sm text-muted-foreground m-0">
+            {t('docs.versionControl.tools.createMultipleGiteaDesc')}
+          </p>
+        </div>
+
+        <div className="p-5 border border-border rounded-xl bg-card">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <h3 className="font-mono text-base md:text-lg text-accent m-0">update_gitea_pr</h3>
+            <span className="text-[10px] uppercase tracking-wider font-extrabold px-2 py-0.5 rounded bg-muted border border-border self-start sm:self-auto">{t('docs.versionControl.tools.updateGiteaBadge')}</span>
+          </div>
+          <p className="text-xs md:text-sm text-muted-foreground m-0">
+            {t('docs.versionControl.tools.updateGiteaDesc')}
+          </p>
+        </div>
+
+        <div className="p-5 border border-border rounded-xl bg-card">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <h3 className="font-mono text-base md:text-lg text-accent m-0">update_multiple_gitea_prs</h3>
+            <span className="text-[10px] uppercase tracking-wider font-extrabold px-2 py-0.5 rounded bg-muted border border-border self-start sm:self-auto">{t('docs.versionControl.tools.updateMultipleGiteaBadge')}</span>
+          </div>
+          <p className="text-xs md:text-sm text-muted-foreground m-0">
+            {t('docs.versionControl.tools.updateMultipleGiteaDesc')}
+          </p>
+        </div>
+
+        <div className="p-5 border border-border rounded-xl bg-card">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <h3 className="font-mono text-base md:text-lg text-accent m-0">review_multiple_gitea_prs</h3>
+            <span className="text-[10px] uppercase tracking-wider font-extrabold px-2 py-0.5 rounded bg-muted border border-border self-start sm:self-auto">{t('docs.versionControl.tools.reviewMultipleGiteaBadge')}</span>
+          </div>
+          <p className="text-xs md:text-sm text-muted-foreground m-0">
+            {t('docs.versionControl.tools.reviewMultipleGiteaDesc')}
+          </p>
+        </div>
+
+        <div className="p-5 border border-border rounded-xl bg-card">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <h3 className="font-mono text-base md:text-lg text-accent m-0">get_multiple_gitea_pr_diffs</h3>
+            <span className="text-[10px] uppercase tracking-wider font-extrabold px-2 py-0.5 rounded bg-muted border border-border self-start sm:self-auto">{t('docs.versionControl.tools.getMultipleGiteaDiffsBadge')}</span>
+          </div>
+          <p className="text-xs md:text-sm text-muted-foreground m-0">
+            {t('docs.versionControl.tools.getMultipleGiteaDiffsDesc')}
           </p>
         </div>
 

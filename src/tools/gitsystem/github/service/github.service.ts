@@ -1,4 +1,14 @@
 import { GitHubPRResponse, GitHubReviewResponse } from '../../types/github.types.js';
+import {
+  BatchCreatePRSummary,
+  BatchPRSummary,
+  PRReviewComment,
+  PRUpdatePayload,
+} from '../../types/gitsystem.types.js';
+import {
+  executeBatchCreatePROperations,
+  executeBatchPROperations,
+} from '../../utils/batch.util.js';
 import { githubRepository } from '../repository/github.repository.js';
 
 import { exec, execFile } from 'child_process';
@@ -71,17 +81,56 @@ export async function createPullRequest(
   return await githubRepository.createPullRequest(repository, title, head, base, body);
 }
 
+export async function createMultiplePullRequests(
+  pullRequests: Array<{
+    repository: string;
+    title: string;
+    head: string;
+    base: string;
+    body: string;
+  }>,
+): Promise<BatchCreatePRSummary<GitHubPRResponse>> {
+  return await executeBatchCreatePROperations(pullRequests, (item) =>
+    githubRepository.createPullRequest(
+      item.repository,
+      item.title,
+      item.head,
+      item.base,
+      item.body,
+    ),
+  );
+}
+
+export async function updatePullRequest(
+  repository: string,
+  pullRequestNumber: number,
+  updates: PRUpdatePayload,
+): Promise<GitHubPRResponse> {
+  return await githubRepository.updatePullRequest(repository, pullRequestNumber, updates);
+}
+
+export async function updateMultiplePullRequests(
+  updates: Array<{
+    repository: string;
+    pullRequestNumber: number;
+    title?: string;
+    body?: string;
+  }>,
+): Promise<BatchPRSummary<GitHubPRResponse>> {
+  return await executeBatchPROperations(updates, (item) =>
+    githubRepository.updatePullRequest(item.repository, item.pullRequestNumber, {
+      title: item.title,
+      body: item.body,
+    }),
+  );
+}
+
 export async function createCodeReview(
   repository: string,
   pullRequestNumber: number,
   event: 'APPROVE' | 'REQUEST_CHANGES' | 'COMMENT',
   body: string,
-  comments?: Array<{
-    path: string;
-    line: number;
-    side?: 'LEFT' | 'RIGHT';
-    body: string;
-  }>,
+  comments?: PRReviewComment[],
 ): Promise<GitHubReviewResponse> {
   return await githubRepository.createCodeReview(
     repository,
@@ -89,6 +138,26 @@ export async function createCodeReview(
     event,
     body,
     comments,
+  );
+}
+
+export async function createMultipleCodeReviews(
+  reviews: Array<{
+    repository: string;
+    pullRequestNumber: number;
+    event: 'APPROVE' | 'REQUEST_CHANGES' | 'COMMENT';
+    body: string;
+    comments?: PRReviewComment[];
+  }>,
+): Promise<BatchPRSummary<GitHubReviewResponse>> {
+  return await executeBatchPROperations(reviews, (item) =>
+    githubRepository.createCodeReview(
+      item.repository,
+      item.pullRequestNumber,
+      item.event,
+      item.body,
+      item.comments,
+    ),
   );
 }
 
@@ -104,6 +173,17 @@ export async function getPullRequestDiff(
   pullRequestNumber: number,
 ): Promise<string> {
   return await githubRepository.getPullRequestDiff(repository, pullRequestNumber);
+}
+
+export async function getMultiplePullRequestDiffs(
+  pullRequests: Array<{
+    repository: string;
+    pullRequestNumber: number;
+  }>,
+): Promise<BatchPRSummary<string>> {
+  return await executeBatchPROperations(pullRequests, (item) =>
+    githubRepository.getPullRequestDiff(item.repository, item.pullRequestNumber),
+  );
 }
 
 export async function replyToPRComment(

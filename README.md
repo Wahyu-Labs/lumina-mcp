@@ -76,9 +76,14 @@ In your MCP client, you can use these prompts as slash commands:
 |------|-------------|
 | `generate_commit_and_push` | Generate a Conventional Commit message, stage files, and push (provider-agnostic — works for GitHub, Gitea, or any git remote) |
 | `create_github_pr` | Create a GitHub Pull Request with auto-generated tech company-style description |
+| `create_multiple_github_prs` | Create multiple GitHub Pull Requests in a single batch across repositories |
+| `update_github_pr` | Update the title and/or description (`body`) of a GitHub Pull Request |
+| `update_multiple_github_prs` | Update titles and/or descriptions of multiple GitHub Pull Requests in a single batch |
 | `review_github_pr` | Submit a rigorous AI code review directly to a GitHub Pull Request |
+| `review_multiple_github_prs` | Submit AI code reviews to multiple GitHub Pull Requests in a single batch |
 | `fix_github_pr_review` | Fetch PR review comments and automatically apply fixes to the codebase |
 | `get_github_pr_diff` | Download a clean unified diff of any open GitHub PR for automated review |
+| `get_multiple_github_pr_diffs` | Fetch unified diffs of multiple GitHub Pull Requests in a single batch |
 | `reply_to_pr_comment` | Reply to inline comments within a GitHub Pull Request review |
 | `resolve_pr_review_thread` | Resolve a GitHub PR review thread by its comment node ID |
 
@@ -90,9 +95,14 @@ Gitea reaches parity with GitHub for the four core capabilities — commit + pus
 |------|-------------|
 | `generate_commit_and_push` | Shared with GitHub — commits and pushes to the current `origin` remote |
 | `create_gitea_pr` | Create a Pull Request on a self-hosted Gitea instance |
+| `create_multiple_gitea_prs` | Create multiple Pull Requests on Gitea in a single batch across repositories |
+| `update_gitea_pr` | Update the title and/or description (`body`) of a Gitea Pull Request |
+| `update_multiple_gitea_prs` | Update titles and/or descriptions of multiple Gitea Pull Requests in a single batch |
 | `review_gitea_pr` | Submit an AI code review (with optional inline comments) to a Gitea PR |
+| `review_multiple_gitea_prs` | Submit AI code reviews to multiple Gitea Pull Requests in a single batch |
 | `fix_gitea_pr_review` | Fetch Gitea PR review comments so the AI can apply fixes locally |
 | `get_gitea_pr_diff` | Download a unified diff of a Gitea PR |
+| `get_multiple_gitea_pr_diffs` | Fetch unified diffs of multiple Gitea Pull Requests in a single batch |
 
 **Configuration:** set `GITEA_BASE_URL` (e.g. `https://gitea.example.com:3000`) and `GITEA_TOKEN`, or pass `baseUrl` directly to any Gitea tool. Auth uses a Gitea access token (`Authorization: token <TOKEN>`).
 

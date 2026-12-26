@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.0] — 2026-12-26
+
+### Added
+- **Multiple PR Code Reviews (GitHub & Gitea)**: Added `review_multiple_github_prs` and `review_multiple_gitea_prs` to submit AI code reviews across multiple PRs and repositories in a single batch, with per-PR success/failure reporting via `Promise.allSettled`.
+- **PR Description & Title Updates (Single & Multiple)**: Added `update_github_pr`, `update_multiple_github_prs`, `update_gitea_pr`, and `update_multiple_gitea_prs` (`PATCH` only the provided `title` and/or `body` fields).
+- **Batch PR Creation & Diff Fetching (GitHub & Gitea)**: Added `create_multiple_github_prs`, `create_multiple_gitea_prs`, `get_multiple_github_pr_diffs`, and `get_multiple_gitea_pr_diffs`.
+- **Shared Batch Utility & Unit Tests**: Added `executeBatchPROperations` and `executeBatchCreatePROperations` in `src/tools/gitsystem/utils/batch.util.ts` with full unit test coverage across GitHub and Gitea repositories, services, and MCP tool registration.
+
+### Changed
+- **Git Prompts**: Updated `GITHUB_FALLBACK_RULES`, `TECH_COMPANY_PR_PROMPT`, and `AI_CODE_REVIEWER_PROMPT` in `src/tools/gitsystem/prompts/index.ts` to reference the new batch and PR update tools for GitHub and Gitea.
+- **Version Bump & Documentation**: Updated package versions, server metadata (`src/index.ts`), `README.md`, and website docs/badges to `1.7.0`.
+
 ## [1.6.3] — 2026-12-17
 
 ### Fixed

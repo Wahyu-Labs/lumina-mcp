@@ -10,14 +10,26 @@ interface ServerWithHandlers {
 const {
   mockGenerateAndPushCommit,
   mockCreatePullRequest,
+  mockCreateMultiplePullRequests,
+  mockUpdatePullRequest,
+  mockUpdateMultiplePullRequests,
   mockCreateCodeReview,
+  mockCreateMultipleCodeReviews,
   mockGetPRReviewComments,
+  mockGetPullRequestDiff,
+  mockGetMultiplePullRequestDiffs,
   mockGetLocalGitChanges,
 } = vi.hoisted(() => ({
   mockGenerateAndPushCommit: vi.fn(),
   mockCreatePullRequest: vi.fn(),
+  mockCreateMultiplePullRequests: vi.fn(),
+  mockUpdatePullRequest: vi.fn(),
+  mockUpdateMultiplePullRequests: vi.fn(),
   mockCreateCodeReview: vi.fn(),
+  mockCreateMultipleCodeReviews: vi.fn(),
   mockGetPRReviewComments: vi.fn(),
+  mockGetPullRequestDiff: vi.fn(),
+  mockGetMultiplePullRequestDiffs: vi.fn(),
   mockGetLocalGitChanges: vi.fn(),
 }));
 
@@ -26,6 +38,11 @@ vi.mock('../../src/tools/gitsystem/github/service/github.service.js', () => ({
     mockGenerateAndPushCommit(branch, msg, files, diff),
   createPullRequest: (repo: string, title: string, head: string, base: string, body: string) =>
     mockCreatePullRequest(repo, title, head, base, body),
+  createMultiplePullRequests: (pullRequests: unknown[]) =>
+    mockCreateMultiplePullRequests(pullRequests),
+  updatePullRequest: (repo: string, prNumber: number, updates: { title?: string; body?: string }) =>
+    mockUpdatePullRequest(repo, prNumber, updates),
+  updateMultiplePullRequests: (updates: unknown[]) => mockUpdateMultiplePullRequests(updates),
   createCodeReview: (
     repo: string,
     prNumber: number,
@@ -39,7 +56,11 @@ vi.mock('../../src/tools/gitsystem/github/service/github.service.js', () => ({
       body: string;
     }>,
   ) => mockCreateCodeReview(repo, prNumber, event, body, comments),
+  createMultipleCodeReviews: (reviews: unknown[]) => mockCreateMultipleCodeReviews(reviews),
   getPRReviewComments: (repo: string, prNumber: number) => mockGetPRReviewComments(repo, prNumber),
+  getPullRequestDiff: (repo: string, prNumber: number) => mockGetPullRequestDiff(repo, prNumber),
+  getMultiplePullRequestDiffs: (pullRequests: unknown[]) =>
+    mockGetMultiplePullRequestDiffs(pullRequests),
   getLocalGitChanges: () => mockGetLocalGitChanges(),
 }));
 
@@ -74,8 +95,23 @@ describe('Git System MCP Tools and Prompts', () => {
         expect.arrayContaining([
           expect.objectContaining({ name: 'generate_commit_and_push' }),
           expect.objectContaining({ name: 'create_github_pr' }),
+          expect.objectContaining({ name: 'create_multiple_github_prs' }),
+          expect.objectContaining({ name: 'get_github_pr_diff' }),
+          expect.objectContaining({ name: 'get_multiple_github_pr_diffs' }),
+          expect.objectContaining({ name: 'update_github_pr' }),
+          expect.objectContaining({ name: 'update_multiple_github_prs' }),
           expect.objectContaining({ name: 'review_github_pr' }),
+          expect.objectContaining({ name: 'review_multiple_github_prs' }),
           expect.objectContaining({ name: 'fix_github_pr_review' }),
+          expect.objectContaining({ name: 'create_gitea_pr' }),
+          expect.objectContaining({ name: 'create_multiple_gitea_prs' }),
+          expect.objectContaining({ name: 'get_gitea_pr_diff' }),
+          expect.objectContaining({ name: 'get_multiple_gitea_pr_diffs' }),
+          expect.objectContaining({ name: 'update_gitea_pr' }),
+          expect.objectContaining({ name: 'update_multiple_gitea_prs' }),
+          expect.objectContaining({ name: 'review_gitea_pr' }),
+          expect.objectContaining({ name: 'review_multiple_gitea_prs' }),
+          expect.objectContaining({ name: 'fix_gitea_pr_review' }),
         ]),
       );
     });
@@ -310,6 +346,182 @@ describe('Git System MCP Tools and Prompts', () => {
 
       expect(mockGetPRReviewComments).toHaveBeenCalledWith('owner/repo', 42);
       expect(response.content![0].text).toContain('Review comments fetched successfully');
+    });
+
+    it('should call review_multiple_github_prs tool correctly', async () => {
+      const summary = {
+        total: 2,
+        succeeded: 2,
+        failed: 0,
+        results: [
+          { repository: 'owner/repo', pullRequestNumber: 1, success: true, data: { state: 'APPROVED' } },
+          { repository: 'owner/repo', pullRequestNumber: 2, success: true, data: { state: 'COMMENTED' } },
+        ],
+      };
+      mockCreateMultipleCodeReviews.mockResolvedValueOnce(summary);
+      const callHandler = (server.server as unknown as ServerWithHandlers)._requestHandlers.get(
+        'tools/call',
+      );
+
+      const response = (await callHandler!({
+        method: 'tools/call',
+        params: {
+          name: 'review_multiple_github_prs',
+          arguments: {
+            reviews: [
+              { repository: 'owner/repo', pullRequestNumber: 1, event: 'APPROVE', body: 'LGTM' },
+              { repository: 'owner/repo', pullRequestNumber: 2, event: 'COMMENT', body: 'Nice' },
+            ],
+          },
+        },
+      })) as { isError?: boolean; content: Array<{ type: string; text: string }> };
+
+      expect(mockCreateMultipleCodeReviews).toHaveBeenCalledTimes(1);
+      expect(response.isError).toBe(false);
+      expect(JSON.parse(response.content[0].text)).toEqual(summary);
+    });
+
+    it('should call update_github_pr tool correctly', async () => {
+      mockUpdatePullRequest.mockResolvedValueOnce({
+        html_url: 'https://github.com/owner/repo/pull/42',
+        title: 'feat: updated title',
+        state: 'open',
+      });
+      const callHandler = (server.server as unknown as ServerWithHandlers)._requestHandlers.get(
+        'tools/call',
+      );
+
+      const response = (await callHandler!({
+        method: 'tools/call',
+        params: {
+          name: 'update_github_pr',
+          arguments: {
+            repository: 'owner/repo',
+            pullRequestNumber: 42,
+            title: 'feat: updated title',
+            body: 'New PR description',
+          },
+        },
+      })) as { content: Array<{ type: string; text: string }> };
+
+      expect(mockUpdatePullRequest).toHaveBeenCalledWith('owner/repo', 42, {
+        title: 'feat: updated title',
+        body: 'New PR description',
+      });
+      expect(response.content[0].text).toContain('Successfully updated PR:');
+    });
+
+    it('should call update_multiple_github_prs tool correctly', async () => {
+      const summary = {
+        total: 2,
+        succeeded: 1,
+        failed: 1,
+        results: [
+          { repository: 'owner/repo', pullRequestNumber: 1, success: true, data: { number: 1 } },
+          { repository: 'owner/repo', pullRequestNumber: 2, success: false, error: 'Not Found' },
+        ],
+      };
+      mockUpdateMultiplePullRequests.mockResolvedValueOnce(summary);
+      const callHandler = (server.server as unknown as ServerWithHandlers)._requestHandlers.get(
+        'tools/call',
+      );
+
+      const response = (await callHandler!({
+        method: 'tools/call',
+        params: {
+          name: 'update_multiple_github_prs',
+          arguments: {
+            updates: [
+              { repository: 'owner/repo', pullRequestNumber: 1, body: 'Body 1' },
+              { repository: 'owner/repo', pullRequestNumber: 2, body: 'Body 2' },
+            ],
+          },
+        },
+      })) as { isError?: boolean; content: Array<{ type: string; text: string }> };
+
+      expect(mockUpdateMultiplePullRequests).toHaveBeenCalledTimes(1);
+      expect(response.isError).toBe(false);
+      expect(JSON.parse(response.content[0].text)).toEqual(summary);
+    });
+
+    it('should call create_multiple_github_prs tool correctly', async () => {
+      const summary = {
+        total: 2,
+        succeeded: 2,
+        failed: 0,
+        results: [
+          {
+            repository: 'owner/repo',
+            head: 'feat-1',
+            base: 'main',
+            title: 'PR 1',
+            success: true,
+            data: { number: 1 },
+          },
+          {
+            repository: 'owner/repo',
+            head: 'feat-2',
+            base: 'main',
+            title: 'PR 2',
+            success: true,
+            data: { number: 2 },
+          },
+        ],
+      };
+      mockCreateMultiplePullRequests.mockResolvedValueOnce(summary);
+      const callHandler = (server.server as unknown as ServerWithHandlers)._requestHandlers.get(
+        'tools/call',
+      );
+
+      const response = (await callHandler!({
+        method: 'tools/call',
+        params: {
+          name: 'create_multiple_github_prs',
+          arguments: {
+            pullRequests: [
+              { repository: 'owner/repo', title: 'PR 1', head: 'feat-1', base: 'main', body: 'B1' },
+              { repository: 'owner/repo', title: 'PR 2', head: 'feat-2', base: 'main', body: 'B2' },
+            ],
+          },
+        },
+      })) as { isError?: boolean; content: Array<{ type: string; text: string }> };
+
+      expect(mockCreateMultiplePullRequests).toHaveBeenCalledTimes(1);
+      expect(response.isError).toBe(false);
+      expect(JSON.parse(response.content[0].text)).toEqual(summary);
+    });
+
+    it('should call get_multiple_github_pr_diffs tool correctly', async () => {
+      const summary = {
+        total: 2,
+        succeeded: 2,
+        failed: 0,
+        results: [
+          { repository: 'owner/repo', pullRequestNumber: 1, success: true, data: 'diff-1' },
+          { repository: 'owner/repo', pullRequestNumber: 2, success: true, data: 'diff-2' },
+        ],
+      };
+      mockGetMultiplePullRequestDiffs.mockResolvedValueOnce(summary);
+      const callHandler = (server.server as unknown as ServerWithHandlers)._requestHandlers.get(
+        'tools/call',
+      );
+
+      const response = (await callHandler!({
+        method: 'tools/call',
+        params: {
+          name: 'get_multiple_github_pr_diffs',
+          arguments: {
+            pullRequests: [
+              { repository: 'owner/repo', pullRequestNumber: 1 },
+              { repository: 'owner/repo', pullRequestNumber: 2 },
+            ],
+          },
+        },
+      })) as { isError?: boolean; content: Array<{ type: string; text: string }> };
+
+      expect(mockGetMultiplePullRequestDiffs).toHaveBeenCalledTimes(1);
+      expect(response.isError).toBe(false);
+      expect(JSON.parse(response.content[0].text)).toEqual(summary);
     });
   });
 

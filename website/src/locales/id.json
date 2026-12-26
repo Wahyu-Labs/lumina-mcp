@@ -10,7 +10,7 @@
     "github": "GitHub"
   },
   "hero": {
-    "versionBadge": "AI MCP Server & Workflows v1.6.3",
+    "versionBadge": "AI MCP Server & Workflows v1.7.0",
     "heading1": "Berdayakan AI Assistant Anda dengan",
     "heading2": "Superpower Developer",
     "subtitle": "Berikan agen AI Anda akses langsung dan aman ke environment development. Eksekusi query database, otomatisasi workflow Git, sinkronkan tiket Jira, dan jalankan task programming kompleks dengan mudah.",
@@ -49,15 +49,15 @@
   },
   "git": {
     "title": "Otomasi Git & PR",
-    "subtitle": "Otomatisasi proses commit Git dan pull request. Lakukan code review mendalam dan selesaikan diskusi thread secara otomatis. (Saat ini mendukung GitHub dan Gitea).",
+    "subtitle": "Otomatisasi commit Git dan alur kerja single maupun multiple PR. Buat banyak PR, ambil diff sekaligus, perbarui deskripsi PR, lakukan code review mendalam, dan selesaikan diskusi thread secara otomatis untuk GitHub dan Gitea.",
     "recursiveResolution": "Resolusi Thread Rekursif",
     "recursiveResolutionDesc": "Lumina secara cerdas menangani feedback dari komentar PR GitHub. Agen AI akan membaca komentar, melacak file target, memperbaiki kode, melakukan push commit, dan membalas komentar untuk menyelesaikan (resolve) thread diskusi.",
     "docs": "Dokumentasi",
     "examplePrompt": "Contoh Prompt",
     "prompts": {
       "commit": "Hasilkan commit message seperti senior software engineer di perusahaan big tech.",
-      "pr": "Buat deskripsi pull request seperti tech company, termasuk cakupan pengujian.",
-      "review": "Berikan code review secara langsung ke github berbasis AI.",
+      "pr": "Buat atau perbarui deskripsi satu atau banyak pull request seperti tech company, termasuk cakupan pengujian.",
+      "review": "Berikan code review berbasis AI langsung ke GitHub atau Gitea untuk satu PR maupun banyak PR sekaligus.",
       "fix": "Ambil komentar ulasan dan berikan instruksi untuk memperbaikinya secara otomatis."
     }
   },
@@ -350,6 +350,8 @@
       "badge": "Documentation",
       "title": "Version Control",
       "subtitle": "Otomatisasi pull request GitHub dan Gitea, conventional commits, serta resolusi komentar langsung melalui sistem Version Control Lumina MCP.",
+      "release170Title": "Perubahan di v1.7.0",
+      "release170Desc": "Operasi batch multi-PR dan pembaruan deskripsi PR kini tersedia untuk GitHub dan Gitea: buat banyak PR sekaligus, ambil diff secara massal, kirim code review ke banyak PR/repo dalam satu panggilan, serta perbarui judul atau deskripsi PR (tunggal maupun batch) dengan laporan per-PR via Promise.allSettled.",
       "setupTitle": "Setup & Token Configuration",
       "setupDesc": "Untuk berinteraksi dengan repositori GitHub atau Gitea Anda, konfigurasikan environment variables berikut:",
       "table": {
@@ -374,7 +376,27 @@
         "t6Badge": "Discussions",
         "t6Desc": "Membalas komentar inline dalam review pull request GitHub.",
         "t7Badge": "Discussions",
-        "t7Desc": "Menyelesaikan utas review pull request GitHub menggunakan ID node komentarnya."
+        "t7Desc": "Menyelesaikan utas review pull request GitHub menggunakan ID node komentarnya.",
+        "createMultipleGithubBadge": "Batch Pull Request",
+        "createMultipleGithubDesc": "Membuat banyak Pull Request GitHub sekaligus dalam satu batch lintas branch atau repositori dengan laporan status per PR.",
+        "updateGithubBadge": "Pull Request",
+        "updateGithubDesc": "Memperbarui judul dan/atau deskripsi (body) Pull Request GitHub yang sudah ada tanpa menimpa field yang tidak diisi.",
+        "updateMultipleGithubBadge": "Batch Pull Request",
+        "updateMultipleGithubDesc": "Memperbarui judul dan/atau deskripsi banyak Pull Request GitHub sekaligus dalam satu batch.",
+        "reviewMultipleGithubBadge": "Batch Auto Review",
+        "reviewMultipleGithubDesc": "Mengirimkan code review berbasis AI (dengan komentar inline opsional) ke banyak Pull Request GitHub sekaligus.",
+        "getMultipleGithubDiffsBadge": "Batch Reviews",
+        "getMultipleGithubDiffsDesc": "Mengambil unified git diff untuk banyak Pull Request GitHub sekaligus dalam satu batch.",
+        "createMultipleGiteaBadge": "GITEA BATCH",
+        "createMultipleGiteaDesc": "Membuat banyak Pull Request Gitea sekaligus dalam satu batch lintas repositori, mendukung baseUrl default maupun override per item.",
+        "updateGiteaBadge": "GITEA",
+        "updateGiteaDesc": "Memperbarui judul dan/atau deskripsi (body) Pull Request Gitea yang sudah ada.",
+        "updateMultipleGiteaBadge": "GITEA BATCH",
+        "updateMultipleGiteaDesc": "Memperbarui judul dan/atau deskripsi banyak Pull Request Gitea sekaligus dalam satu batch.",
+        "reviewMultipleGiteaBadge": "GITEA BATCH",
+        "reviewMultipleGiteaDesc": "Mengirimkan code review berbasis AI ke banyak Pull Request Gitea sekaligus dalam satu batch.",
+        "getMultipleGiteaDiffsBadge": "GITEA BATCH",
+        "getMultipleGiteaDiffsDesc": "Mengambil unified git diff untuk banyak Pull Request Gitea sekaligus dalam satu batch."
       },
       "promptsTitle": "Git Prompts",
       "promptsDesc": "Lumina MCP juga menyediakan prompt pra-konfigurasi untuk memicu workflow AI yang kompleks dengan cepat. Anda dapat menggunakan prompt ini secara langsung dalam obrolan klien AI Anda.",

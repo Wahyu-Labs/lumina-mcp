@@ -10,7 +10,7 @@
     "github": "GitHub"
   },
   "hero": {
-    "versionBadge": "AI MCP Server & Workflows v1.6.3",
+    "versionBadge": "AI MCP Server & Workflows v1.7.0",
     "heading1": "Give Your AI Assistant",
     "heading2": "Real Developer Superpowers",
     "subtitle": "Provide your AI agents with direct access to your developer environment. Execute database queries, streamline Git workflows, track Jira boards, and orchestrate complex tasks safely.",
@@ -49,15 +49,15 @@
   },
   "git": {
     "title": "Git & PR Automation",
-    "subtitle": "Streamline Git commits and pull request workflows. Conduct thorough code reviews and resolve thread discussions recursively. (Currently supports GitHub and Gitea).",
+    "subtitle": "Streamline Git commits and single or multi-PR batch workflows. Create PRs, fetch diffs, update PR descriptions, conduct thorough code reviews, and resolve threads recursively for GitHub and Gitea.",
     "recursiveResolution": "Recursive Thread Resolution",
     "recursiveResolutionDesc": "Lumina handles GitHub PR comments loops. The agent reviews comments, locates target files, edits code to resolve review requests, pushes commits, and replies to close the thread.",
     "docs": "Docs",
     "examplePrompt": "Example Prompt",
     "prompts": {
       "commit": "Generate commit message like a senior software engineer in a big tech company.",
-      "pr": "Create pull request description like a tech company, including test coverage.",
-      "review": "Provide code review directly to github based on AI.",
+      "pr": "Create or update single or multiple pull request descriptions like a tech company, including test coverage.",
+      "review": "Provide AI code reviews directly to GitHub or Gitea for a single PR or multiple PRs in batch.",
       "fix": "Fetch review comments and provide instructions to automatically fix them."
     }
   },
@@ -350,6 +350,8 @@
       "badge": "Documentation",
       "title": "Version Control",
       "subtitle": "Automate GitHub and Gitea pull requests, conventional commits, and comment resolutions directly through Lumina MCP's Version Control system.",
+      "release170Title": "What's new in v1.7.0",
+      "release170Desc": "Batch multi-PR operations and PR description updates are now available for both GitHub and Gitea: create multiple PRs, fetch diffs in bulk, submit code reviews across multiple PRs/repos in one call, and update PR titles or descriptions (single or batch) with per-PR Promise.allSettled reporting.",
       "setupTitle": "Setup & Token Configuration",
       "setupDesc": "To interact with your GitHub or Gitea repositories, configure the following environment variables:",
       "table": {
@@ -374,7 +376,27 @@
         "t6Badge": "Discussions",
         "t6Desc": "Replies to an inline comment in a GitHub pull request review.",
         "t7Badge": "Discussions",
-        "t7Desc": "Resolves a GitHub pull request review thread using its comment node ID."
+        "t7Desc": "Resolves a GitHub pull request review thread using its comment node ID.",
+        "createMultipleGithubBadge": "Batch Pull Request",
+        "createMultipleGithubDesc": "Creates multiple GitHub Pull Requests in a single batch across branches or repositories with per-PR success/failure reporting.",
+        "updateGithubBadge": "Pull Request",
+        "updateGithubDesc": "Updates the title and/or description (body) of an existing GitHub Pull Request without overwriting unspecified fields.",
+        "updateMultipleGithubBadge": "Batch Pull Request",
+        "updateMultipleGithubDesc": "Updates titles and/or descriptions of multiple GitHub Pull Requests in a single batch.",
+        "reviewMultipleGithubBadge": "Batch Auto Review",
+        "reviewMultipleGithubDesc": "Submits AI-based code reviews (with optional inline comments) to multiple GitHub Pull Requests in a single batch.",
+        "getMultipleGithubDiffsBadge": "Batch Reviews",
+        "getMultipleGithubDiffsDesc": "Fetches unified git diffs for multiple GitHub Pull Requests in a single batch.",
+        "createMultipleGiteaBadge": "GITEA BATCH",
+        "createMultipleGiteaDesc": "Creates multiple Gitea Pull Requests in a single batch across repositories, supporting a default baseUrl or per-item overrides.",
+        "updateGiteaBadge": "GITEA",
+        "updateGiteaDesc": "Updates the title and/or description (body) of an existing Gitea Pull Request.",
+        "updateMultipleGiteaBadge": "GITEA BATCH",
+        "updateMultipleGiteaDesc": "Updates titles and/or descriptions of multiple Gitea Pull Requests in a single batch.",
+        "reviewMultipleGiteaBadge": "GITEA BATCH",
+        "reviewMultipleGiteaDesc": "Submits AI-based code reviews to multiple Gitea Pull Requests in a single batch.",
+        "getMultipleGiteaDiffsBadge": "GITEA BATCH",
+        "getMultipleGiteaDiffsDesc": "Fetches unified git diffs for multiple Gitea Pull Requests in a single batch."
       },
       "promptsTitle": "Git Prompts",
       "promptsDesc": "Lumina MCP also exposes pre-configured prompts to quickly trigger complex AI workflows. You can use these prompts directly in your AI client chat.",

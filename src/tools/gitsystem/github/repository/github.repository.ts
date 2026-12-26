@@ -1,5 +1,6 @@
 import { GITHUB_ENDPOINTS } from '../../constants/github.endpoints.js';
 import { GitHubPRResponse, GitHubReviewResponse } from '../../types/github.types.js';
+import { PRReviewComment, PRUpdatePayload } from '../../types/gitsystem.types.js';
 
 export class GithubRepository {
   private getHeaders(token?: string): Record<string, string> {
@@ -56,12 +57,34 @@ export class GithubRepository {
     });
   }
 
+  public async updatePullRequest(
+    repository: string,
+    pullRequestNumber: number,
+    updates: PRUpdatePayload,
+  ): Promise<GitHubPRResponse> {
+    const payload: PRUpdatePayload = {};
+    if (updates.title !== undefined) payload.title = updates.title;
+    if (updates.body !== undefined) payload.body = updates.body;
+
+    if (payload.title === undefined && payload.body === undefined) {
+      throw new Error('At least one of "title" or "body" must be provided to update a PR.');
+    }
+
+    return this.fetchFromGithub<GitHubPRResponse>(
+      GITHUB_ENDPOINTS.PULL_REQUEST(repository, pullRequestNumber),
+      {
+        method: 'PATCH',
+        body: JSON.stringify(payload),
+      },
+    );
+  }
+
   public async createCodeReview(
     repository: string,
     pullRequestNumber: number,
     event: 'APPROVE' | 'REQUEST_CHANGES' | 'COMMENT',
     body: string,
-    comments?: Array<{ path: string; line: number; side?: 'LEFT' | 'RIGHT'; body: string }>,
+    comments?: PRReviewComment[],
   ): Promise<GitHubReviewResponse> {
     return this.fetchFromGithub<GitHubReviewResponse>(
       GITHUB_ENDPOINTS.PR_REVIEWS(repository, pullRequestNumber),

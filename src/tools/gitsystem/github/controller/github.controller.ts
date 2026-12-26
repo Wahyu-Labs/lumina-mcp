@@ -2,20 +2,30 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import {
   generateAndPushCommit,
   createPullRequest,
+  createMultiplePullRequests,
+  updatePullRequest,
+  updateMultiplePullRequests,
   createCodeReview,
+  createMultipleCodeReviews,
   getPRReviewComments,
   getLocalGitChanges,
   getPullRequestDiff,
+  getMultiplePullRequestDiffs,
   replyToPRComment,
   resolvePRReviewThread,
 } from '../service/github.service.js';
 import {
   GenerateCommitSchema,
   CreatePRSchema,
+  CreateMultiplePRsSchema,
+  UpdatePRSchema,
+  UpdateMultiplePRsSchema,
   ReviewPRSchema,
+  ReviewMultiplePRsSchema,
   FixPRSchema,
   GithubPromptSchema,
   GetPRDiffSchema,
+  GetMultiplePRDiffsSchema,
   ReplyToPRCommentSchema,
   ResolvePRThreadSchema,
 } from '../../dto/gitsystem.dto.js';
@@ -105,6 +115,40 @@ export function registerGithubController(server: McpServer) {
   );
 
   server.registerTool(
+    'create_multiple_github_prs',
+    {
+      description:
+        'Create multiple pull requests on GitHub in a single batch (supports multiple PRs and repositories). Reports per-PR success/failure using Promise.allSettled.',
+      inputSchema: CreateMultiplePRsSchema,
+    },
+    async ({ pullRequests }) => {
+      try {
+        const summary = await createMultiplePullRequests(pullRequests);
+        return {
+          isError: summary.failed === summary.total,
+          content: [
+            {
+              type: 'text',
+              text: JSON.stringify(summary, null, 2),
+            },
+          ],
+        };
+      } catch (error: unknown) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        return {
+          isError: true,
+          content: [
+            {
+              type: 'text',
+              text: `GitHub Tool Error: ${errorMessage}\n\n${GITHUB_FALLBACK_INSTRUCTIONS}`,
+            },
+          ],
+        };
+      }
+    },
+  );
+
+  server.registerTool(
     'review_github_pr',
     {
       description:
@@ -119,6 +163,107 @@ export function registerGithubController(server: McpServer) {
             {
               type: 'text',
               text: `Successfully submitted review: ${result.html_url}\nState: ${result.state}`,
+            },
+          ],
+        };
+      } catch (error: unknown) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        return {
+          isError: true,
+          content: [
+            {
+              type: 'text',
+              text: `GitHub Tool Error: ${errorMessage}\n\n${GITHUB_FALLBACK_INSTRUCTIONS}`,
+            },
+          ],
+        };
+      }
+    },
+  );
+
+  server.registerTool(
+    'review_multiple_github_prs',
+    {
+      description:
+        'Submit AI-based code reviews to multiple GitHub Pull Requests in a single batch (supports multiple PRs and repositories). Reports per-PR success/failure using Promise.allSettled.',
+      inputSchema: ReviewMultiplePRsSchema,
+    },
+    async ({ reviews }) => {
+      try {
+        const summary = await createMultipleCodeReviews(reviews);
+        return {
+          isError: summary.failed === summary.total,
+          content: [
+            {
+              type: 'text',
+              text: JSON.stringify(summary, null, 2),
+            },
+          ],
+        };
+      } catch (error: unknown) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        return {
+          isError: true,
+          content: [
+            {
+              type: 'text',
+              text: `GitHub Tool Error: ${errorMessage}\n\n${GITHUB_FALLBACK_INSTRUCTIONS}`,
+            },
+          ],
+        };
+      }
+    },
+  );
+
+  server.registerTool(
+    'update_github_pr',
+    {
+      description:
+        'Update the title and/or description (body) of a single GitHub Pull Request. Falls back to official GitHub MCP or gh CLI if GITHUB_TOKEN is not configured.',
+      inputSchema: UpdatePRSchema,
+    },
+    async ({ repository, pullRequestNumber, title, body }) => {
+      try {
+        const result = await updatePullRequest(repository, pullRequestNumber, { title, body });
+        return {
+          content: [
+            {
+              type: 'text',
+              text: `Successfully updated PR: ${result.html_url}\nTitle: ${result.title}\nState: ${result.state}`,
+            },
+          ],
+        };
+      } catch (error: unknown) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        return {
+          isError: true,
+          content: [
+            {
+              type: 'text',
+              text: `GitHub Tool Error: ${errorMessage}\n\n${GITHUB_FALLBACK_INSTRUCTIONS}`,
+            },
+          ],
+        };
+      }
+    },
+  );
+
+  server.registerTool(
+    'update_multiple_github_prs',
+    {
+      description:
+        'Update the title and/or description (body) of multiple GitHub Pull Requests in a single batch (supports multiple PRs and repositories). Reports per-PR success/failure using Promise.allSettled.',
+      inputSchema: UpdateMultiplePRsSchema,
+    },
+    async ({ updates }) => {
+      try {
+        const summary = await updateMultiplePullRequests(updates);
+        return {
+          isError: summary.failed === summary.total,
+          content: [
+            {
+              type: 'text',
+              text: JSON.stringify(summary, null, 2),
             },
           ],
         };
@@ -186,6 +331,40 @@ export function registerGithubController(server: McpServer) {
             {
               type: 'text',
               text: diff,
+            },
+          ],
+        };
+      } catch (error: unknown) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        return {
+          isError: true,
+          content: [
+            {
+              type: 'text',
+              text: `GitHub Tool Error: ${errorMessage}\n\n${GITHUB_FALLBACK_INSTRUCTIONS}`,
+            },
+          ],
+        };
+      }
+    },
+  );
+
+  server.registerTool(
+    'get_multiple_github_pr_diffs',
+    {
+      description:
+        'Fetch the diffs of multiple GitHub Pull Requests in a single batch (supports multiple PRs and repositories). Reports per-PR success/failure using Promise.allSettled.',
+      inputSchema: GetMultiplePRDiffsSchema,
+    },
+    async ({ pullRequests }) => {
+      try {
+        const summary = await getMultiplePullRequestDiffs(pullRequests);
+        return {
+          isError: summary.failed === summary.total,
+          content: [
+            {
+              type: 'text',
+              text: JSON.stringify(summary, null, 2),
             },
           ],
         };

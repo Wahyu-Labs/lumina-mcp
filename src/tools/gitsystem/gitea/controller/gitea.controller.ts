@@ -1,15 +1,25 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import {
   createPullRequest,
+  createMultiplePullRequests,
+  updatePullRequest,
+  updateMultiplePullRequests,
   createCodeReview,
+  createMultipleCodeReviews,
   getPRReviewComments,
   getPullRequestDiff,
+  getMultiplePullRequestDiffs,
 } from '../service/gitea.service.js';
 import {
   CreateGiteaPRSchema,
+  CreateMultipleGiteaPRsSchema,
+  UpdateGiteaPRSchema,
+  UpdateMultipleGiteaPRsSchema,
   ReviewGiteaPRSchema,
+  ReviewMultipleGiteaPRsSchema,
   FixGiteaPRSchema,
   GetGiteaPRDiffSchema,
+  GetMultipleGiteaPRDiffsSchema,
 } from '../../dto/gitsystem.dto.js';
 
 const GITEA_FALLBACK_INSTRUCTIONS = `
@@ -40,6 +50,40 @@ export function registerGiteaController(server: McpServer) {
             {
               type: 'text',
               text: `Successfully created PR: ${result.html_url}\nState: ${result.state}`,
+            },
+          ],
+        };
+      } catch (error: unknown) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        return {
+          isError: true,
+          content: [
+            {
+              type: 'text',
+              text: `Gitea Tool Error: ${errorMessage}\n\n${GITEA_FALLBACK_INSTRUCTIONS}`,
+            },
+          ],
+        };
+      }
+    },
+  );
+
+  server.registerTool(
+    'create_multiple_gitea_prs',
+    {
+      description:
+        'Create multiple pull requests on a Gitea instance in a single batch (supports multiple PRs and repositories). Reports per-PR success/failure using Promise.allSettled.',
+      inputSchema: CreateMultipleGiteaPRsSchema,
+    },
+    async ({ pullRequests, baseUrl }) => {
+      try {
+        const summary = await createMultiplePullRequests(pullRequests, baseUrl);
+        return {
+          isError: summary.failed === summary.total,
+          content: [
+            {
+              type: 'text',
+              text: JSON.stringify(summary, null, 2),
             },
           ],
         };
@@ -92,6 +136,40 @@ export function registerGiteaController(server: McpServer) {
   );
 
   server.registerTool(
+    'get_multiple_gitea_pr_diffs',
+    {
+      description:
+        'Fetch the unified diffs of multiple Gitea Pull Requests in a single batch (supports multiple PRs and repositories). Reports per-PR success/failure using Promise.allSettled.',
+      inputSchema: GetMultipleGiteaPRDiffsSchema,
+    },
+    async ({ pullRequests, baseUrl }) => {
+      try {
+        const summary = await getMultiplePullRequestDiffs(pullRequests, baseUrl);
+        return {
+          isError: summary.failed === summary.total,
+          content: [
+            {
+              type: 'text',
+              text: JSON.stringify(summary, null, 2),
+            },
+          ],
+        };
+      } catch (error: unknown) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        return {
+          isError: true,
+          content: [
+            {
+              type: 'text',
+              text: `Gitea Tool Error: ${errorMessage}\n\n${GITEA_FALLBACK_INSTRUCTIONS}`,
+            },
+          ],
+        };
+      }
+    },
+  );
+
+  server.registerTool(
     'review_gitea_pr',
     {
       description:
@@ -113,6 +191,112 @@ export function registerGiteaController(server: McpServer) {
             {
               type: 'text',
               text: `Successfully submitted review: ${result.html_url}\nState: ${result.state}`,
+            },
+          ],
+        };
+      } catch (error: unknown) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        return {
+          isError: true,
+          content: [
+            {
+              type: 'text',
+              text: `Gitea Tool Error: ${errorMessage}\n\n${GITEA_FALLBACK_INSTRUCTIONS}`,
+            },
+          ],
+        };
+      }
+    },
+  );
+
+  server.registerTool(
+    'review_multiple_gitea_prs',
+    {
+      description:
+        'Submit AI-based code reviews to multiple Gitea Pull Requests in a single batch (supports multiple PRs and repositories). Reports per-PR success/failure using Promise.allSettled.',
+      inputSchema: ReviewMultipleGiteaPRsSchema,
+    },
+    async ({ reviews, baseUrl }) => {
+      try {
+        const summary = await createMultipleCodeReviews(reviews, baseUrl);
+        return {
+          isError: summary.failed === summary.total,
+          content: [
+            {
+              type: 'text',
+              text: JSON.stringify(summary, null, 2),
+            },
+          ],
+        };
+      } catch (error: unknown) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        return {
+          isError: true,
+          content: [
+            {
+              type: 'text',
+              text: `Gitea Tool Error: ${errorMessage}\n\n${GITEA_FALLBACK_INSTRUCTIONS}`,
+            },
+          ],
+        };
+      }
+    },
+  );
+
+  server.registerTool(
+    'update_gitea_pr',
+    {
+      description:
+        'Update the title and/or description (body) of a single Gitea Pull Request. Requires GITEA_BASE_URL and GITEA_TOKEN env vars, or pass "baseUrl" explicitly.',
+      inputSchema: UpdateGiteaPRSchema,
+    },
+    async ({ repository, pullRequestNumber, title, body, baseUrl }) => {
+      try {
+        const result = await updatePullRequest(
+          repository,
+          pullRequestNumber,
+          { title, body },
+          baseUrl,
+        );
+        return {
+          content: [
+            {
+              type: 'text',
+              text: `Successfully updated PR: ${result.html_url}\nTitle: ${result.title}\nState: ${result.state}`,
+            },
+          ],
+        };
+      } catch (error: unknown) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        return {
+          isError: true,
+          content: [
+            {
+              type: 'text',
+              text: `Gitea Tool Error: ${errorMessage}\n\n${GITEA_FALLBACK_INSTRUCTIONS}`,
+            },
+          ],
+        };
+      }
+    },
+  );
+
+  server.registerTool(
+    'update_multiple_gitea_prs',
+    {
+      description:
+        'Update the title and/or description (body) of multiple Gitea Pull Requests in a single batch (supports multiple PRs and repositories). Reports per-PR success/failure using Promise.allSettled.',
+      inputSchema: UpdateMultipleGiteaPRsSchema,
+    },
+    async ({ updates, baseUrl }) => {
+      try {
+        const summary = await updateMultiplePullRequests(updates, baseUrl);
+        return {
+          isError: summary.failed === summary.total,
+          content: [
+            {
+              type: 'text',
+              text: JSON.stringify(summary, null, 2),
             },
           ],
         };

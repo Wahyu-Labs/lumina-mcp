@@ -142,5 +142,38 @@ describe('GitHub Repository', () => {
       expect(result.reviews).toEqual([{ id: 1, body: 'review summary' }]);
       expect(result.comments).toEqual([{ id: 10, body: 'inline comment' }]);
     });
+
+    it('should call PATCH for updatePullRequest with provided fields only', async () => {
+      mockFetch.mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({
+          id: 1,
+          number: 42,
+          title: 'Old title',
+          html_url: 'https://github.com/owner/repo/pull/42',
+          state: 'open',
+        }),
+      });
+
+      const result = await githubRepository.updatePullRequest('owner/repo', 42, {
+        body: 'Updated PR description',
+      });
+
+      expect(mockFetch).toHaveBeenCalledWith(
+        'https://api.github.com' + GITHUB_ENDPOINTS.PULL_REQUEST('owner/repo', 42),
+        expect.objectContaining({
+          method: 'PATCH',
+          body: JSON.stringify({ body: 'Updated PR description' }),
+        }),
+      );
+      expect(result.number).toBe(42);
+    });
+
+    it('should throw if updatePullRequest has neither title nor body', async () => {
+      await expect(githubRepository.updatePullRequest('owner/repo', 42, {})).rejects.toThrow(
+        'At least one of "title" or "body" must be provided',
+      );
+    });
   });
 });

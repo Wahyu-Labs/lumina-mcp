@@ -1,5 +1,6 @@
 import { GITEA_ENDPOINTS, resolveGiteaBaseUrl } from '../../constants/gitea.endpoints.js';
 import { GiteaPRResponse, GiteaReviewResponse } from '../../types/gitea.types.js';
+import { PRReviewComment, PRUpdatePayload } from '../../types/gitsystem.types.js';
 
 // Map the GitHub-style review verbs used across the gitsystem tools to Gitea's
 // ReviewStateType enum accepted by POST /pulls/{index}/reviews.
@@ -112,6 +113,30 @@ export class GiteaRepository {
     });
   }
 
+  public async updatePullRequest(
+    repository: string,
+    pullRequestNumber: number,
+    updates: PRUpdatePayload,
+    baseUrl?: string,
+  ): Promise<GiteaPRResponse> {
+    const payload: PRUpdatePayload = {};
+    if (updates.title !== undefined) payload.title = updates.title;
+    if (updates.body !== undefined) payload.body = updates.body;
+
+    if (payload.title === undefined && payload.body === undefined) {
+      throw new Error('At least one of "title" or "body" must be provided to update a PR.');
+    }
+
+    return this.fetchFromGitea<GiteaPRResponse>(
+      baseUrl,
+      GITEA_ENDPOINTS.PULL_REQUEST(repository, pullRequestNumber),
+      {
+        method: 'PATCH',
+        body: JSON.stringify(payload),
+      },
+    );
+  }
+
   public async getPullRequestDiff(
     repository: string,
     pullRequestNumber: number,
@@ -128,7 +153,7 @@ export class GiteaRepository {
     pullRequestNumber: number,
     event: 'APPROVE' | 'REQUEST_CHANGES' | 'COMMENT',
     body: string,
-    comments?: Array<{ path: string; line: number; side?: 'LEFT' | 'RIGHT'; body: string }>,
+    comments?: PRReviewComment[],
     baseUrl?: string,
   ): Promise<GiteaReviewResponse> {
     const giteaComments: GiteaReviewComment[] = (comments ?? []).map((c) =>

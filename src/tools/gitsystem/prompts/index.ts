@@ -1,7 +1,7 @@
 export const GITHUB_FALLBACK_RULES = `
 - **GitHub / Git Tool Execution & Fallback Rules**:
   If you need to perform any GitHub or Git operations (such as committing, pushing, creating a pull request, submitting/replying to a review, or fetching PR details), you MUST execute them following this strict fallback order:
-  1. **Primary**: Try calling the corresponding 'lumina-mcp' tool (e.g., 'generate_commit_and_push', 'create_github_pr', 'review_github_pr', 'fix_github_pr_review').
+  1. **Primary**: Try calling the corresponding 'lumina-mcp' tool (e.g., 'generate_commit_and_push', 'create_github_pr', 'create_multiple_github_prs', 'get_github_pr_diff', 'get_multiple_github_pr_diffs', 'update_github_pr', 'update_multiple_github_prs', 'review_github_pr', 'review_multiple_github_prs', 'fix_github_pr_review', or the Gitea equivalents 'create_gitea_pr', 'create_multiple_gitea_prs', 'get_gitea_pr_diff', 'get_multiple_gitea_pr_diffs', 'update_gitea_pr', 'update_multiple_gitea_prs', 'review_gitea_pr', 'review_multiple_gitea_prs', 'fix_gitea_pr_review').
   2. **Secondary (Official GitHub MCP Fallback)**: If the primary tool fails or throws an error (for example, due to a missing or invalid GITHUB_TOKEN environment variable or a GitHub API permission error), check if the official GitHub MCP server ('github') is registered and active in your environment. If it is, call the corresponding tool from the official GitHub MCP server instead.
   3. **Tertiary (GitHub CLI Fallback)**: If the official GitHub MCP server is not registered/active or also fails, execute the task using local shell commands via the GitHub CLI ('gh' CLI) or git CLI (e.g., run 'gh pr create', 'gh pr review', 'git commit', 'git push') on the terminal.
   Always inspect any tool failure and transition immediately to the next fallback option without giving up or reporting a failure to the user.
@@ -108,7 +108,7 @@ Suggest a clear, descriptive title following Conventional Commits, including JIR
    - Generate a checklist showing readiness (e.g., \`[x] Code complies with style guidelines\`, \`[x] Linting and formatting checks passed\`, \`[x] Unit tests passed\`, etc.).
 
 - **Execution (CRITICAL)**:
-  After generating this PR description, you MUST create the Pull Request on GitHub using the suggested title and generated PR body. Follow the **GitHub / Git Tool Execution & Fallback Rules** below to perform this operation.
+  After generating this PR description, you MUST create or update the Pull Request on GitHub/Gitea using the suggested title and generated PR body. For creating a PR use 'create_github_pr' / 'create_multiple_github_prs' (or 'create_gitea_pr' / 'create_multiple_gitea_prs' for Gitea). For updating an existing PR description (or multiple PRs) use 'update_github_pr' / 'update_multiple_github_prs' (or 'update_gitea_pr' / 'update_multiple_gitea_prs' for Gitea). Follow the **GitHub / Git Tool Execution & Fallback Rules** below to perform this operation.
 
 ${GITHUB_FALLBACK_RULES}
 
@@ -178,14 +178,17 @@ Before outputting findings, perform a multi-step evaluation:
      - **COMMENT**: Clarification needed on design/architecture decisions.
 
 - **Execution (CRITICAL)**:
-  After conducting the code review, you MUST submit the review on GitHub using the 'review_github_pr' tool.
+  If you need to fetch PR diffs first, use 'get_github_pr_diff' / 'get_multiple_github_pr_diffs' (GitHub) or 'get_gitea_pr_diff' / 'get_multiple_gitea_pr_diffs' (Gitea).
+  After conducting the code review, you MUST submit the review using the appropriate tool:
+  - For a single PR: use 'review_github_pr' (GitHub) or 'review_gitea_pr' (Gitea).
+  - For multiple PRs at once: use 'review_multiple_github_prs' (GitHub) or 'review_multiple_gitea_prs' (Gitea) to submit all reviews in a single batch.
   To perform a high-quality review, do NOT just put all your comments in the main 'body' of the review. For EVERY specific issue or suggestion that targets a particular line or block of code, you MUST create an inline comment inside the 'comments' parameter.
   Each inline comment MUST have:
     - \`path\`: The relative path of the file (e.g. "src/index.ts").
     - \`line\`: The exact absolute line number in the modified file (derived from the diff or code context).
     - \`side\`: "RIGHT" (which represents the newly modified code).
     - \`body\`: The specific suggestion, priority label (e.g. [CRITICAL], [MAJOR], [MINOR], [NIT]), and code fix block if applicable.
-  The main 'body' parameter of the 'review_github_pr' tool should only contain the general Executive Summary and the Final Recommendation.
+  The main 'body' parameter of the review tool should only contain the general Executive Summary and the Final Recommendation.
   Follow the **GitHub / Git Tool Execution & Fallback Rules** below to perform this operation.
 
 ${GITHUB_FALLBACK_RULES}

@@ -19,6 +19,7 @@ export function resolveGiteaBaseUrl(baseUrl?: string): string {
 
 export const GITEA_ENDPOINTS = {
   CREATE_PR: (repository: string) => `/repos/${repository}/pulls`,
+  PULL_REQUEST: (repository: string, index: number) => `/repos/${repository}/pulls/${index}`,
   PULL_REQUEST_DIFF: (repository: string, index: number) =>
     `/repos/${repository}/pulls/${index}.diff`,
   PR_REVIEWS: (repository: string, index: number) => `/repos/${repository}/pulls/${index}/reviews`,

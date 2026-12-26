@@ -35,12 +35,12 @@ export function GitSection() {
     {
       name: "/tech_company_pr_creator",
       desc: t('git.prompts.pr'),
-      cmd: '/tech_company_pr_creator "Create a PR into main for the branch feat/readonly."'
+      cmd: '/tech_company_pr_creator "Create PRs or update descriptions for PR #42 and #43."'
     },
     {
       name: "/ai_code_reviewer",
       desc: t('git.prompts.review'),
-      cmd: '/ai_code_reviewer "Review PR #42 and approve it."'
+      cmd: '/ai_code_reviewer "Review PR #42, #43, and #44 on GitHub or Gitea in batch."'
     },
     {
       name: "/fix_pr_review_message",

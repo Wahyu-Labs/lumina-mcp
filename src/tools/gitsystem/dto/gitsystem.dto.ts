@@ -18,6 +18,13 @@ export const CreatePRSchema = z.object({
   body: z.string().describe('The contents of the pull request'),
 });
 
+export const CreateMultiplePRsSchema = z.object({
+  pullRequests: z
+    .array(CreatePRSchema)
+    .min(1)
+    .describe('List of pull requests to create (supports single or multiple PRs/repos)'),
+});
+
 export const ReviewPRSchema = z.object({
   repository: z.string().describe('Repository name in format owner/repo'),
   pullRequestNumber: z.number().describe('The number of the pull request to review'),
@@ -36,6 +43,31 @@ export const ReviewPRSchema = z.object({
     .describe('Optional inline comments'),
 });
 
+export const ReviewMultiplePRsSchema = z.object({
+  reviews: z
+    .array(ReviewPRSchema)
+    .min(1)
+    .describe('List of pull request reviews to submit (supports single or multiple PRs/repos)'),
+});
+
+export const UpdatePRSchema = z
+  .object({
+    repository: z.string().describe('Repository name in format owner/repo'),
+    pullRequestNumber: z.number().describe('The number of the pull request to update'),
+    title: z.string().optional().describe('New title for the pull request'),
+    body: z.string().optional().describe('New description/body for the pull request'),
+  })
+  .refine((data) => data.title !== undefined || data.body !== undefined, {
+    message: 'At least one of "title" or "body" must be provided',
+  });
+
+export const UpdateMultiplePRsSchema = z.object({
+  updates: z
+    .array(UpdatePRSchema)
+    .min(1)
+    .describe('List of pull request updates (title and/or body) to apply'),
+});
+
 export const FixPRSchema = z.object({
   repository: z.string().describe('Repository name in format owner/repo'),
   pullRequestNumber: z.number().describe('The number of the pull request'),
@@ -44,6 +76,13 @@ export const FixPRSchema = z.object({
 export const GetPRDiffSchema = z.object({
   repository: z.string().describe('Repository name in format owner/repo'),
   pullRequestNumber: z.number().describe('The number of the pull request to get the diff for'),
+});
+
+export const GetMultiplePRDiffsSchema = z.object({
+  pullRequests: z
+    .array(GetPRDiffSchema)
+    .min(1)
+    .describe('List of pull requests to fetch diffs for (supports single or multiple PRs/repos)'),
 });
 
 export const ReplyToPRCommentSchema = z.object({
@@ -81,6 +120,14 @@ export const CreateGiteaPRSchema = z.object({
   baseUrl: GiteaBaseUrlSchema,
 });
 
+export const CreateMultipleGiteaPRsSchema = z.object({
+  pullRequests: z
+    .array(CreateGiteaPRSchema)
+    .min(1)
+    .describe('List of Gitea pull requests to create (supports single or multiple PRs/repos)'),
+  baseUrl: GiteaBaseUrlSchema,
+});
+
 export const ReviewGiteaPRSchema = z.object({
   repository: z.string().describe('Repository name in format owner/repo'),
   pullRequestNumber: z.number().describe('The number of the pull request to review'),
@@ -100,6 +147,36 @@ export const ReviewGiteaPRSchema = z.object({
   baseUrl: GiteaBaseUrlSchema,
 });
 
+export const ReviewMultipleGiteaPRsSchema = z.object({
+  reviews: z
+    .array(ReviewGiteaPRSchema)
+    .min(1)
+    .describe(
+      'List of Gitea pull request reviews to submit (supports single or multiple PRs/repos)',
+    ),
+  baseUrl: GiteaBaseUrlSchema,
+});
+
+export const UpdateGiteaPRSchema = z
+  .object({
+    repository: z.string().describe('Repository name in format owner/repo'),
+    pullRequestNumber: z.number().describe('The number of the pull request to update'),
+    title: z.string().optional().describe('New title for the pull request'),
+    body: z.string().optional().describe('New description/body for the pull request'),
+    baseUrl: GiteaBaseUrlSchema,
+  })
+  .refine((data) => data.title !== undefined || data.body !== undefined, {
+    message: 'At least one of "title" or "body" must be provided',
+  });
+
+export const UpdateMultipleGiteaPRsSchema = z.object({
+  updates: z
+    .array(UpdateGiteaPRSchema)
+    .min(1)
+    .describe('List of Gitea pull request updates (title and/or body) to apply'),
+  baseUrl: GiteaBaseUrlSchema,
+});
+
 export const FixGiteaPRSchema = z.object({
   repository: z.string().describe('Repository name in format owner/repo'),
   pullRequestNumber: z.number().describe('The number of the pull request'),
@@ -109,6 +186,16 @@ export const FixGiteaPRSchema = z.object({
 export const GetGiteaPRDiffSchema = z.object({
   repository: z.string().describe('Repository name in format owner/repo'),
   pullRequestNumber: z.number().describe('The number of the pull request to get the diff for'),
+  baseUrl: GiteaBaseUrlSchema,
+});
+
+export const GetMultipleGiteaPRDiffsSchema = z.object({
+  pullRequests: z
+    .array(GetGiteaPRDiffSchema)
+    .min(1)
+    .describe(
+      'List of Gitea pull requests to fetch diffs for (supports single or multiple PRs/repos)',
+    ),
   baseUrl: GiteaBaseUrlSchema,
 });
 
