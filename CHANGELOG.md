@@ -12,8 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **PR Description & Title Updates (Single & Multiple)**: Added `update_github_pr`, `update_multiple_github_prs`, `update_gitea_pr`, and `update_multiple_gitea_prs` (`PATCH` only the provided `title` and/or `body` fields).
 - **Batch PR Creation & Diff Fetching (GitHub & Gitea)**: Added `create_multiple_github_prs`, `create_multiple_gitea_prs`, `get_multiple_github_pr_diffs`, and `get_multiple_gitea_pr_diffs`.
 - **Shared Batch Utility & Unit Tests**: Added `executeBatchPROperations` and `executeBatchCreatePROperations` in `src/tools/gitsystem/utils/batch.util.ts` with full unit test coverage across GitHub and Gitea repositories, services, and MCP tool registration.
+- **Big Tech Browser QA Test Reports (`.md` + `.pdf` with Embedded Screenshots)**: Added `generate_qa_test_report` MCP tool and pure-TypeScript PDF 1.4 + Markdown report generators (`src/tools/testing/utils/qa-pdf.util.ts`, `qa-markdown.util.ts`) supporting Positive (`POSITIVE`) and Negative (`NEGATIVE`) test suites, KPI pass-rate metrics, Defects & Actionable Fix Queue, Steps to Reproduce, Expected vs. Actual results, Root Cause & Fix Recommendations, and inline embedded PNG/JPEG screenshots for Claude Browser, Codex Browser, and Antigravity Browser runs.
+- **`browser-qa-test` Prompt**: Added a dedicated QA testing prompt (`src/tools/testing/prompts/index.ts`) instructing browser agents (Claude Browser, Codex Browser, Antigravity Browser) to execute Positive & Negative scenarios, capture pass/fail screenshots, and persist `.md` + `.pdf` reports via `generate_qa_test_report`.
 
 ### Changed
+- **`pm_testing_ticket` QA Report Integration**: Updated `PM_TESTING_TICKET_PROMPT` so ticket-driven browser tests also execute Positive & Negative cases, capture screenshots for passed and failed steps, and generate `.md` + `.pdf` QA reports via `generate_qa_test_report` before posting results back to Jira, Trello, OpenProject, or GitHub Issues.
 - **Git Prompts**: Updated `GITHUB_FALLBACK_RULES`, `TECH_COMPANY_PR_PROMPT`, and `AI_CODE_REVIEWER_PROMPT` in `src/tools/gitsystem/prompts/index.ts` to reference the new batch and PR update tools for GitHub and Gitea.
 - **Version Bump & Documentation**: Updated package versions, server metadata (`src/index.ts`), `README.md`, and website docs/badges to `1.7.0`.
 

@@ -82,15 +82,17 @@
     }
   },
   "testing": {
-    "title": "Automated Unit & E2E Testing",
-    "subtitle": "Generate robust, production-grade unit and E2E tests for any language. The AI intelligently mocks dependencies and designs test flows based on the application domain.",
-    "robustCoverage": "Big Tech QA Standards",
-    "robustCoverageDesc": "Lumina automatically handles >80% test coverage including Happy Path, Negative Path, Edge Cases, Security & Validation, Concurrency, and Lifecycle components.",
+    "title": "Automated Unit, E2E & Browser QA",
+    "subtitle": "Generate robust unit, integration, and E2E tests, or run live Browser QA in Claude Browser & Codex Browser with Big Tech-standard .md and .pdf reports.",
+    "robustCoverage": "Big Tech QA Standards & Evidence Reports",
+    "robustCoverageDesc": "Lumina covers >80% test coverage (Happy Path, Negative Path, Edge Cases, Security) and generates .md + .pdf Browser QA reports with embedded screenshots, Steps to Reproduce, Expected vs. Actual results, and Fix recommendations.",
     "docs": "Docs",
     "examplePrompt": "Example Prompt",
     "prompts": {
       "createUnitTest": "Generate comprehensive unit tests for the tagged file or code context.",
-      "createE2ETest": "Generate comprehensive E2E tests for the application flow or code context."
+      "createE2ETest": "Generate comprehensive E2E tests for the application flow or code context.",
+      "createIntegrationTest": "Generate integration tests leveraging real environments and Testcontainers.",
+      "browserQaTest": "Run Positive & Negative browser tests in Claude Browser or Codex Browser, capture screenshots, and generate Big Tech-standard .md + .pdf QA reports."
     }
   },
   "orchestration": {
@@ -461,19 +463,28 @@
     "testing": {
       "badge": "Documentation",
       "title": "Testing Module",
-      "subtitle": "Generate robust, production-grade unit and E2E tests for any language.",
+      "subtitle": "Generate robust unit, integration, and E2E tests, and produce Big Tech-standard Browser QA execution reports (.md + .pdf) with embedded screenshots.",
+      "release170Title": "What's new in v1.7.0",
+      "release170Desc": "Added generate_qa_test_report and the /browser-qa-test prompt for Claude Browser, Codex Browser, and Antigravity Browser runs. Automatically generates Markdown (.md) and styled PDF (.pdf) QA reports with embedded PNG/JPEG screenshots, Positive & Negative test coverage, Expectations, Steps to Reproduce, Actual Results, and Root Cause & Fix recommendations.",
       "setupTitle": "How it Works",
-      "setupDesc": "The testing module works completely locally, leveraging the Large Language Model to interpret code context and generate comprehensive unit and E2E tests.",
+      "setupDesc": "The testing module works locally, leveraging the LLM to generate unit/integration/E2E tests and persisting structured Big Tech QA reports (.md & .pdf) with embedded visual evidence from live browser test runs.",
       "toolsTitle": "Exposed Testing Tools",
-      "toolsDesc": "Currently, the Testing module relies on prompt instructions and does not expose direct tool execution functions.",
+      "toolsDesc": "In addition to prompt-driven test generation, the Testing module exposes a dedicated tool to persist Big Tech-standard Browser QA reports in both Markdown and PDF formats.",
+      "tools": {
+        "t1Badge": "QA Report (MD + PDF)",
+        "t1Desc": "Generates a Big Tech-standard QA Execution Report (.md and .pdf) with embedded PNG/JPEG screenshots, Positive & Negative test suites, KPI metrics, Defects & Actionable Fix Queue, Steps to Reproduce, Expected vs. Actual results, and Root Cause & Fix recommendations."
+      },
       "promptsTitle": "Testing Prompts",
-      "promptsDesc": "Use the testing prompts to trigger comprehensive AI code testing.",
+      "promptsDesc": "Use the testing prompts to trigger comprehensive AI code testing and live Browser QA reporting.",
       "prompts": {
         "exampleUsage": "Example Usage",
         "p1Desc": "Generates >80% coverage unit tests including happy path, negative path, edge cases, and security boundaries. Automatically mocks appropriate libraries depending on Frontend, Backend, or Mobile context.",
         "p1Query": "Create unit tests for the user controller.",
         "p2Desc": "Generates comprehensive, production-grade end-to-end (E2E) tests covering user flows, happy path, negative path, and UI stability.",
-        "p2Query": "Create e2e tests for the user registration flow."
+        "p2Query": "Create e2e tests for the user registration flow.",
+        "p3Desc": "Generates integration tests leveraging real environments, API dependencies, and Testcontainers (e.g., MySQL, PostgreSQL) for robust verification.",
+        "p4Desc": "Executes live Positive & Negative browser tests in Claude Browser, Codex Browser, or Antigravity Browser, captures pass/fail screenshots, and generates .md + .pdf QA reports via generate_qa_test_report.",
+        "p4Query": "Test https://staging.example.com in Claude Browser and generate MD + PDF QA report."
       }
     },
     "compound": {

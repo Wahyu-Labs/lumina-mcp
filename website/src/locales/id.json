@@ -82,15 +82,17 @@
     }
   },
   "testing": {
-    "title": "Pengujian Unit & E2E Otomatis",
-    "subtitle": "Hasilkan unit test dan E2E test berskala produksi yang tangguh untuk berbagai bahasa. AI secara cerdas melakukan mocking dependencies dan merancang alur pengujian berdasarkan domain aplikasi.",
-    "robustCoverage": "Standar QA Big Tech",
-    "robustCoverageDesc": "Lumina secara otomatis menangani cakupan test >80% termasuk Happy Path, Negative Path, Edge Cases, Security & Validation, Concurrency, dan Lifecycle komponen.",
+    "title": "Pengujian Unit, E2E & Browser QA",
+    "subtitle": "Hasilkan unit, integration, dan E2E test berskala produksi, serta jalankan Browser QA di Claude Browser & Codex Browser dengan laporan .md dan .pdf standar Big Tech.",
+    "robustCoverage": "Standar QA Big Tech & Laporan Bukti Visual",
+    "robustCoverageDesc": "Lumina mencakup cakupan test >80% (Happy Path, Negative Path, Edge Cases, Security) serta menghasilkan laporan Browser QA .md + .pdf lengkap dengan screenshot tertanam, Steps to Reproduce, Ekspektasi vs. Aktual, dan rekomendasi perbaikan.",
     "docs": "Dokumentasi",
     "examplePrompt": "Contoh Prompt",
     "prompts": {
       "createUnitTest": "Buat unit test yang komprehensif untuk file yang di-tag atau konteks kode.",
-      "createE2ETest": "Buat E2E test yang komprehensif untuk alur aplikasi atau konteks kode."
+      "createE2ETest": "Buat E2E test yang komprehensif untuk alur aplikasi atau konteks kode.",
+      "createIntegrationTest": "Buat integration test menggunakan environment nyata dan Testcontainers.",
+      "browserQaTest": "Jalankan test Positive & Negative di Claude Browser atau Codex Browser, ambil screenshot, dan buat laporan QA .md + .pdf standar Big Tech."
     }
   },
   "orchestration": {
@@ -462,19 +464,28 @@
     "testing": {
       "badge": "Dokumentasi",
       "title": "Modul Pengujian",
-      "subtitle": "Buat unit test dan E2E test berskala produksi yang handal untuk bahasa pemrograman apapun.",
+      "subtitle": "Buat unit, integration, dan E2E test berskala produksi, serta hasilkan laporan Browser QA standar Big Tech (.md + .pdf) dengan screenshot tertanam.",
+      "release170Title": "Perubahan di v1.7.0",
+      "release170Desc": "Ditambahkan tool generate_qa_test_report dan prompt /browser-qa-test untuk Claude Browser, Codex Browser, serta Antigravity Browser. Menghasilkan laporan QA Markdown (.md) dan PDF (.pdf) lengkap dengan screenshot PNG/JPEG tertanam, cakupan Positive & Negative test, Ekspektasi, Steps to Reproduce, Hasil Aktual, dan rekomendasi Root Cause & Fix.",
       "setupTitle": "Cara Kerja",
-      "setupDesc": "Modul pengujian ini bekerja sepenuhnya secara lokal, memanfaatkan Large Language Model untuk menginterpretasikan konteks kode dan menghasilkan unit test serta E2E test yang komprehensif.",
+      "setupDesc": "Modul pengujian ini bekerja secara lokal menggunakan LLM untuk menghasilkan unit/integration/E2E test sekaligus menyimpan laporan QA standar Big Tech (.md & .pdf) beserta bukti screenshot dari pengujian browser.",
       "toolsTitle": "Exposed Testing Tools",
-      "toolsDesc": "Saat ini modul Testing hanya menggunakan instruksi prompt dan tidak menampilkan fungsi eksekusi tools langsung.",
+      "toolsDesc": "Selain prompt pembuatan test, modul Testing kini menyediakan tool khusus untuk menyimpan laporan Browser QA standar Big Tech dalam format Markdown dan PDF.",
+      "tools": {
+        "t1Badge": "Laporan QA (MD + PDF)",
+        "t1Desc": "Menghasilkan Laporan Eksekusi QA standar Big Tech (.md dan .pdf) dengan screenshot PNG/JPEG tertanam, skenario Positive & Negative, metrik KPI, antrean perbaikan defect, Steps to Reproduce, Ekspektasi vs. Hasil Aktual, dan rekomendasi perbaikan."
+      },
       "promptsTitle": "Testing Prompts",
-      "promptsDesc": "Gunakan prompt testing untuk memicu pembuatan test AI secara komprehensif.",
+      "promptsDesc": "Gunakan prompt testing untuk memicu pembuatan test AI serta pelaporan Browser QA secara komprehensif.",
       "prompts": {
         "exampleUsage": "Contoh Penggunaan",
         "p1Desc": "Mencakup >80% code coverage unit test yang mencakup happy path, negative path, kasus ekstrim dan batasan keamanan. Akan otomatis mengunci/mock pustaka dengan benar berdasar mode Frontend, Backend atau Mobile.",
         "p1Query": "Buatkan unit test untuk kontroler user ini.",
         "p2Desc": "Menghasilkan pengujian end-to-end (E2E) berskala produksi yang mencakup alur pengguna, happy path, negative path, dan stabilitas UI.",
-        "p2Query": "Buat e2e test untuk alur registrasi user."
+        "p2Query": "Buat e2e test untuk alur registrasi user.",
+        "p3Desc": "Menghasilkan integration test menggunakan environment nyata, dependensi API, dan Testcontainers (misalnya MySQL, PostgreSQL) untuk verifikasi yang tangguh.",
+        "p4Desc": "Menjalankan pengujian browser Positive & Negative secara langsung di Claude Browser, Codex Browser, atau Antigravity Browser, mengambil screenshot pass/fail, dan menghasilkan laporan QA .md + .pdf melalui generate_qa_test_report.",
+        "p4Query": "Uji https://staging.example.com di Claude Browser dan buat laporan QA MD + PDF."
       }
     },
     "compound": {

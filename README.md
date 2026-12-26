@@ -207,24 +207,28 @@ In your MCP client, you can use this prompt as a slash command:
 
 ---
 
-### Testing (Unit & E2E)
+### Testing (Unit, Integration, E2E & Browser QA Reports)
 
 | Tool | Description |
 |------|-------------|
-| -    | No standalone tools (driven via prompts) |
+| `generate_qa_test_report` | Generate Big Tech-standard `.md` and `.pdf` QA execution reports with embedded PNG/JPEG screenshots, Positive & Negative suites, Steps to Reproduce, Expected vs. Actual results, and Root Cause & Fix recommendations |
 
 **Testing Prompts:**
 
 | Prompt | Description |
 |--------|-------------|
 | `create-unit-test` | Senior SDET prompt to generate high-quality unit tests with >80% coverage. Covers Happy Path, Negative Path, Edge Cases, Security, Concurrency, and State across Frontend, Backend, and Mobile domains. |
+| `create-integration-test` | Senior SDET prompt to generate production-grade API integration tests covering happy/negative paths, auth, and Testcontainers/DB isolation. |
 | `create-e2e-test` | Senior SDET prompt to generate comprehensive end-to-end (E2E) tests. Covers Happy Path user journeys, Negative Path flows, Edge Cases, UI Stability, and Accessibility across any programming language/framework. |
+| `browser-qa-test` | Principal QA prompt for Claude Browser, Codex Browser, and Antigravity Browser to run live Positive & Negative tests, capture pass/fail screenshots, and generate `.md` + `.pdf` QA reports via `generate_qa_test_report`. |
 
 **Example Prompts:**
 In your MCP client, you can use these prompts as slash commands:
 ```bash
 /create-unit-test command="Write tests for src/auth/login.controller.ts"
+/create-integration-test command="Create integration tests for PostgreSQL controller"
 /create-e2e-test command="Write e2e tests for the user registration flow."
+/browser-qa-test command="Test https://staging.example.com in Claude Browser and generate MD + PDF QA report."
 ```
 
 ---

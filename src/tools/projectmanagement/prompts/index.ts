@@ -204,15 +204,18 @@ I will provide you with a \`ticket_url\`, a \`website_url\`, and optionally a \`
 - If \`ticket_url\` does not match any of the above, STOP and return a clear error naming the unsupported URL — do not guess or fail silently.
 
 ## Step 2: Derive test steps
-From the fetched ticket's Acceptance Criteria (and its **Test Cases** section when present, e.g. tickets generated via \`pm_create_ticket\`), derive concrete, ordered test steps to execute against \`website_url\`. If no explicit test cases exist, derive the standard baseline (happy path, edge case, invalid input, permission/auth) from the Acceptance Criteria and ticket description.
+From the fetched ticket's Acceptance Criteria (and its **Test Cases** section when present, e.g. tickets generated via \`pm_create_ticket\`), derive concrete, ordered **Positive (\`POSITIVE\`)** and **Negative (\`NEGATIVE\`)** test cases to execute against \`website_url\`. If no explicit test cases exist, derive the standard baseline (happy path, edge case, invalid input, permission/auth) from the Acceptance Criteria and ticket description.
 
 ## Step 3: Execute the test in the browser
-1. Open \`website_url\` using this client's browser tooling.
+1. Open \`website_url\` using this client's browser tooling (Claude Browser, Codex Browser, or Antigravity Browser).
 2. If \`username\`/\`password\` were provided, log in first. If neither was provided, proceed without attempting authentication — do not ask the user for credentials.
-3. Execute each derived step in order, verifying the expected result at each step.
-4. On the first failing step, immediately capture a screenshot before continuing.
+3. Execute each derived Positive and Negative test case in order, recording **Steps to Reproduce**, **Expected Result**, **Actual Result**, and **Root Cause & Fix Recommendation** for any failure.
+4. Capture PNG/JPEG screenshots on disk (e.g. \`docs/qa-reports/screenshots/\`) for **both passed verification states and failed steps**.
 
-## Step 4: Report the result back to the ticket
+## Step 4: Generate Big Tech QA Report (.md & .pdf)
+Call \`generate_qa_test_report\` with all executed Positive & Negative test cases, \`targetUrl\`, \`browserClient\`, \`ticketOrPrId\`, and captured \`screenshotPaths\` so both a Markdown (\`.md\`) and PDF (\`.pdf\`) QA report with embedded screenshots are saved for engineering follow-up.
+
+## Step 5: Report the result back to the ticket
 Route to the tool matching the detected platform:
 - Jira: \`add_jira_comment\`
 - OpenProject: \`add_openproject_work_package_comment\`

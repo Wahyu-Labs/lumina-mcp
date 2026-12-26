@@ -100,6 +100,7 @@ describe('Project Management Controller', () => {
     expect(result.messages[0].content.text).toContain(
       'ticket_url=https://github.com/owner/repo/issues/25',
     );
+    expect(result.messages[0].content.text).toContain('generate_qa_test_report');
     expect(result.messages[0].content.text).toContain('add_github_issue_comment');
   });
 

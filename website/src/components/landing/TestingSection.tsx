@@ -43,6 +43,11 @@ export function TestingSection() {
       name: "/create-integration-test",
       desc: t('testing.prompts.createIntegrationTest', 'Generate integration tests leveraging real environments and Testcontainers.'),
       cmd: '/create-integration-test "Create integration tests for the PostgreSQL controller using Testcontainers."'
+    },
+    {
+      name: "/browser-qa-test",
+      desc: t('testing.prompts.browserQaTest'),
+      cmd: '/browser-qa-test "Test https://staging.example.com in Claude Browser and generate MD + PDF QA report."'
     }
   ]
 
